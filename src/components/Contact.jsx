@@ -22,7 +22,7 @@ export default function Contact() {
     subject: "",
     message: ""
   });
-  const [status, setStatus] = useState("idle");
+  const [, setStatus] = useState("idle");
 
   useEffect(() => {
     const ctx = gsap.context(() => {

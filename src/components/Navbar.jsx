@@ -255,13 +255,13 @@ export default function Navbar() {
             Find me on
           </p>
           <div style={{ display: "flex", gap: 8 }}>
-            {SOCIALS.map(({ icon: Icon, href, label }) => (
+            {SOCIALS.map(({ icon: SocialIcon, href, label }) => (
               <a key={label} href={href} target="_blank" rel="noreferrer" title={label}
                 style={{ width: 36, height: 36, borderRadius: 10, border: "1px solid rgba(255,255,255,0.15)", display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,0.55)", textDecoration: "none", transition: "background 0.2s, color 0.2s" }}
                 onMouseEnter={(e) => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#0a0f2c"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "rgba(255,255,255,0.55)"; }}
               >
-                <Icon size={15} strokeWidth={1.8} />
+                <SocialIcon size={15} strokeWidth={1.8} />
               </a>
             ))}
           </div>

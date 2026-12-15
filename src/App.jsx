@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as THREE from "three";
+import Snowfall from "react-snowfall";
 import Gateway from "./components/Gateway";
 import Navbar from "./components/Navbar";
 import About from "./components/About";
@@ -20,7 +21,9 @@ gsap.registerPlugin(ScrollTrigger);
 function PortfolioBg({ bgMode }) {
   const ref = useRef(null);
   const modeRef = useRef(bgMode);
-  modeRef.current = bgMode;
+  useEffect(() => {
+    modeRef.current = bgMode;
+  }, [bgMode]);
 
   useEffect(() => {
     const canvas = ref.current;
@@ -197,7 +200,7 @@ function Loader({ onDone }) {
       .fromTo(textRef.current, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, "-=1")
       .to({}, { duration: 0.25 })
       .to(loaderRef.current, { yPercent: -100, duration: 0.85, ease: "power4.inOut", onComplete: onDone });
-  }, []);
+  }, [onDone]);
 
   return (
     <div ref={loaderRef} className="fixed inset-0 z-[150] flex flex-col items-center justify-center bg-[#fafafa]" style={{ opacity: 0 }}>
@@ -246,7 +249,6 @@ function PortfolioPage() {
       );
     });
   }, []);
-  ``
   // ScrollTrigger — each section animates in on scroll
   useEffect(() => {
     if (loading) return;
@@ -271,6 +273,7 @@ function PortfolioPage() {
       {!loading && (
         <>
           <PortfolioBg bgMode="light" />
+          <Snowfall color="#6f87ba" snowflakeCount={65} radius={[0.4, 2]} speed={[0.4, 1.1]} wind={[-0.25, 0.6]} style={{ position: "fixed", inset: 0, zIndex: 5, pointerEvents: "none" }} />
           <div className="relative" style={{ zIndex: 50, }}>
             <Navbar />
           </div>
@@ -282,7 +285,7 @@ function PortfolioPage() {
             <section id="projects">   <Projects />   </section>
             <section id="experience"> <Experience /> </section>
             <section id="whyhireme">  <Hire_me />    </section>
-            <section id="Let’sBuild">  <IdeaCTA />    </section>
+            <section id="lets-build">  <IdeaCTA />    </section>
  
             <section id="contact">    <Contact />    </section>
           </main>
