@@ -1,4 +1,4 @@
-import { Github, Linkedin, Send, Mail, ArrowRight } from "lucide-react";
+import { Github, Linkedin, Mail, ArrowRight } from "lucide-react";
 
 const NAV_LINKS = [
   { label: "About", href: "#about" },
@@ -6,18 +6,9 @@ const NAV_LINKS = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Services", href: "#services" },
-  { name: "Let’s Build", id: "LetsBuild" },
+  { label: "Let's Build", href: "#lets-build" },
   { label: "Hire Me", href: "#whyhireme" },
   { label: "Contact", href: "#contact" },
-];
-
-const SERVICES = [
-  "Full Stack Web Development",
-  "Modern React Applications",
-  "Backend API Development",
-  "Responsive UI Design",
-  "AI & ML Solutions",
-  "Python & Data Science",
 ];
 
 export default function Footer() {
@@ -61,11 +52,6 @@ export default function Footer() {
                 user-focused digital solutions.
               </p>
 
-              <div className="flex items-center justify-center sm:justify-start gap-2 text-[11px] text-[#001f5c]/70 mb-6">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-                Available for freelance projects & collaborations
-              </div>
-
               <div className="flex flex-wrap justify-center sm:justify-start gap-3">
                 {[
                   {
@@ -74,9 +60,8 @@ export default function Footer() {
                   },
                   {
                     icon: <Linkedin size={16} />,
-                    link: "http://linkedin.com/in/malik-tanveer-8bbaa13b2/",
+                    link: "https://www.linkedin.com/in/malik-tanveer-8bbaa13b2/",
                   },
-                  { icon: <Send size={16} />, link: "https://t.me" },
                   {
                     icon: <Mail size={16} />,
                     link: "mailto:mtanveerdev.33@gmail.com",
@@ -86,6 +71,7 @@ export default function Footer() {
                     key={i}
                     href={s.link}
                     target="_blank"
+                    rel="noreferrer"
                     className="p-2.5 rounded-lg border border-[#001f5c]/10 text-[#001f5c]/60 hover:bg-[#001f5c] hover:text-white transition-all duration-200"
                   >
                     {s.icon}
@@ -102,7 +88,7 @@ export default function Footer() {
               <div className="grid grid-cols-2 gap-y-3 gap-x-6 max-w-[280px] mx-auto sm:mx-0">
                 {NAV_LINKS.map((l) => (
                   <a
-                    key={l.label}
+                    key={l.href}
                     href={l.href}
                     className="text-[13.5px] text-[#0a0f2c]/60 hover:text-[#001f5c] transition hover:translate-x-1"
                   >
@@ -113,20 +99,9 @@ export default function Footer() {
             </div>
 
             <div className="text-center sm:text-left">
-              <h4 className="text-[11px] uppercase tracking-[0.18em] text-[#0a0f2c]/40 mb-6">
-                Services
-              </h4>
-
-              <div className="flex flex-wrap justify-center sm:justify-start gap-2.5">
-                {SERVICES.map((s) => (
-                  <span
-                    key={s}
-                    className="text-[11px] px-3 py-1.5 rounded-full bg-[#001f5c]/5 text-[#0a0f2c]/60 border border-[#001f5c]/10 hover:bg-[#001f5c] hover:text-white transition-all duration-200"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
+              <h4 className="text-[11px] uppercase tracking-[0.18em] text-[#0a0f2c]/40 mb-4">Get in touch</h4>
+              <a href="mailto:mtanveerdev.33@gmail.com" className="text-sm text-[#0a0f2c]/70 hover:text-[#001f5c]">mtanveerdev.33@gmail.com</a>
+              <p className="mt-3 text-sm text-[#0a0f2c]/55">Karachi, Pakistan</p>
             </div>
           </div>
 

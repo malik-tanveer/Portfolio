@@ -1,16 +1,93 @@
 import { useRef, useEffect, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Github, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  Github,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  FolderKanban,
+  Sparkles,
+  Tag,
+} from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-
 const PROJECTS = [
+  {
+    id: "smartbiz",
+    title: "SmartBiz OS",
+    desc: "A business management platform designed to help businesses manage their daily operations through a centralized digital workspace.",
+    tags: ["React", "TypeScript", "Firebase", "Business Management"],
+    category: "Full-Stack",
+    img: "./smartbiz-project.png",
+    github: "https://github.com/malik-tanveer/SmartBiz_OS",
+    live: "https://smartbiz-os-92c8b.web.app/",
+    featured: true,
+  },
+  {
+    id: "shark",
+    title: "Sofotonic Shark PK",
+    desc: "An AI-powered startup evaluation platform that analyzes business pitches, provides investor-style feedback, and helps founders identify areas for improvement.",
+    tags: ["Python", "AI", "Gemini API", "Streamlit"],
+    category: "AI & Machine Learning",
+    img: "./sharksofo-project.png",
+    github: "",
+    live: "",
+    featured: true,
+  },
+  {
+    id: "ragflow",
+    title: "Sofotonic RAGFlow",
+    desc: "A PDF question-answering application using Retrieval-Augmented Generation (RAG) to retrieve relevant document content and generate context-based answers with source references.",
+    tags: [
+      "Python",
+      "LangChain",
+      "ChromaDB",
+      "Hugging Face",
+      "Gemini",
+      "Streamlit",
+    ],
+    category: "AI & Machine Learning",
+    img: "./ragflow-project.png",
+    github: "https://github.com/malik-tanveer/RAG-SMIT-Assigment",
+    live: "https://rag-sofo.streamlit.app/",
+    featured: true,
+  },
+  {
+    id: "sofo",
+    title: "Sofotonic",
+    desc:
+      "A modern digital studio website featuring services, software products, project inquiries, and a secure admin CMS for managing website content.",
+    tags: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "Firestore",
+      "Framer Motion",
+    ],
+    category: "Full-Stack",
+    img: "./sofotonic-project.png",
+    github: "https://github.com/malik-tanveer/sofotonic",
+    live: "https://sofotonic.vercel.app/",
+    featured: true,
+  },
+  {
+    id: 7,
+    title: "Fruit & Vegetable Classification",
+    desc: "A deep learning image classification application trained with a CNN model to recognize 36 fruit and vegetable categories, using TensorFlow and Keras.",
+    tags: ["Python", "TensorFlow", "Keras", "CNN", "Streamlit"],
+    category: "AI & Machine Learning",
+    img: "/cnn-project.png",
+    github: "https://github.com/malik-tanveer/Fruit_Veg_Model_development",
+    live: "https://fruit-veg.streamlit.app/",
+  },
   {
     id: 1,
     title: "Expense Tracker",
-    desc: "Track expenses, manage budgets, and visualize spending with a clean interface.",
+    category: "Full-Stack",
+    desc: "A personal expense management application for tracking transactions, managing budgets, and visualizing spending through interactive charts.",
     tags: ["React", "TypeScript", "Firebase", "Chart.js"],
     img: "/expense-project.png",
     github: "https://github.com/malik-tanveer/Expense-tracker-app",
@@ -19,26 +96,19 @@ const PROJECTS = [
   {
     id: 2,
     title: "Freelance Manager",
-    desc: "Manage projects, clients, and payments with a clean dashboard interface.",
+    category: "Full-Stack",
+    desc: "A freelance project management dashboard for organizing client information, managing projects, and tracking payments in one place.",
     tags: ["React", "TypeScript", "Firebase", "Firestore"],
     img: "/freelance-project.png",
     github: "https://github.com/malik-tanveer/Freelance_Project_Manager/",
     live: "https://freelance-project-manage-c1.web.app/",
   },
   {
-    id: 7,
-    title: "Fruit & Vegetable Classification",
-    desc: "A deep learning CNN model built with TensorFlow and Keras to classify fruit and vegetable images, deployed as an interactive Streamlit application.",
-    tags: ["Python", "TensorFlow", "CNN", "Streamlit"],
-    img: "/cnn-project.png",
-    github: "https://github.com/malik-tanveer/Fruit_Veg_Model_development",
-    live: "https://fruit-veg.streamlit.app/",
-  },
-  {
     id: 5,
     title: "CryptoView",
-    desc: "A crypto dashboard for tracking coin prices and market trends using the CoinGecko API.",
-    tags: ["React", "JavaScript", "Tailwind", "CoinGecko API"],
+    category: "Frontend",
+    desc: "A cryptocurrency dashboard that displays coin prices and market information using the CoinGecko API in a responsive interface.",
+    tags: ["React", "JavaScript", "Tailwind CSS", "CoinGecko API"],
     img: "/crypto-project.png",
     github: "https://github.com/malik-tanveer/CryptoView",
     live: "https://crypto-8a576.web.app/",
@@ -46,7 +116,8 @@ const PROJECTS = [
   {
     id: 11,
     title: "Weather App",
-    desc: "A responsive weather application built with React and TypeScript, featuring weather search and a theme toggle.",
+    category: "Frontend",
+    desc: "A responsive weather application that lets users search for weather information and switch between light and dark themes.",
     tags: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     img: "/weather-app.png",
     github: "https://github.com/malik-tanveer/weather-app",
@@ -55,8 +126,9 @@ const PROJECTS = [
   {
     id: 3,
     title: "MT Quran",
-    desc: "Read Surahs, explore Paras, and check daily prayer times using a Quran API.",
-    tags: ["React", "TypeScript", "Tailwind", "Quran API"],
+    category: "Frontend",
+    desc: "A Quran web application that allows users to explore Surahs, browse Paras, and view daily prayer times through API integration.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Quran API"],
     img: "/mt-quran.png",
     github: "https://github.com/malik-tanveer/Web-Ramdan",
     live: "https://web-ramdan.vercel.app/",
@@ -64,56 +136,50 @@ const PROJECTS = [
   {
     id: 4,
     title: "Movie App",
-    desc: "Discover and search movies and dramas using the TMDB API.",
-    tags: ["React", "TypeScript", "Tailwind", "TMDB API"],
+    category: "Frontend",
+    desc: "A movie discovery application that allows users to explore and search movies and TV dramas using the TMDB API.",
+    tags: ["React", "TypeScript", "Tailwind CSS", "TMDB API"],
     img: "/movie-project.png",
     github: "https://github.com/malik-tanveer/Movie",
     live: "https://movie-six-sand.vercel.app/",
   },
   {
-    id: 9,
-    title: "Carent - Car Rental Website",
-    desc: "A modern, responsive car rental website built with React and Vite, featuring smooth animations and reusable components.",
-    tags: ["React", "Tailwind CSS", "Vite", "Framer Motion"],
-    img: "/carent.png",
-    github: "https://github.com/malik-tanveer/Carent",
-    live: "https://carent-three.vercel.app/",
-  },
-  {
-    id: 10,
-    title: "Cleaninger - Cleaning Services Website",
-    desc: "A responsive cleaning services website featuring reusable components, smooth navigation, and a user-friendly interface.",
-    tags: ["React", "Tailwind CSS", "Vite"],
-    img: "/cleaninger.png",
-    github: "https://github.com/malik-tanveer/cleaninger",
-    live: "https://cleaninger-teal.vercel.app/",
-  },
-  {
     id: 6,
     title: "Apartment Website",
-    desc: "A luxury apartment website showcasing floor plans, amenities, and booking features.",
-    tags: ["React", "Tailwind", "AOS", "EmailJS"],
+    category: "Frontend",
+    desc: "A modern apartment showcase website featuring property information, floor plans, amenities, and booking-related interface sections.",
+    tags: ["React", "Tailwind CSS", "AOS", "EmailJS"],
     img: "/apartment-project.png",
     github: "https://github.com/malik-tanveer/Apartment-Website",
     live: "https://apartment-65b14.web.app/",
   },
-  {
-    id: 8,
-    title: "SVM Classification Assignment",
-    desc: "A machine learning assignment exploring Support Vector Machines for classification using Python and Scikit-learn.",
-    tags: ["Python", "Scikit-learn", "Pandas", "SVM"],
-    img: "/svm-project.png",
-    github: "https://github.com/malik-tanveer/SVM-Support_Vector_Machine-_Assigment",
-    live: "",
-  },
 ];
 
+const PRIORITY = [
+  "SmartBiz OS",
+  "Sofotonic Shark PK",
+  "Sofotonic RAGFlow",
+  // "Fruit & Vegetable Classification",
+  "sofo",
+  "Expense Tracker",
+  "Freelance Manager",
+  "CryptoView",
+  // "Weather App",
+  // "MT Quran",
+];
+PROJECTS.sort((a, b) => {
+  const aIndex = PRIORITY.indexOf(a.title);
+  const bIndex = PRIORITY.indexOf(b.title);
+  return (
+    (aIndex < 0 ? PRIORITY.length : aIndex) -
+    (bIndex < 0 ? PRIORITY.length : bIndex)
+  );
+});
 
 const INITIAL = 6;
 
 function Card({ p, i }) {
   const ref = useRef(null);
-  const overlayR = useRef(null);
   const imgR = useRef(null);
   const [hov, setHov] = useState(false);
 
@@ -133,21 +199,15 @@ function Card({ p, i }) {
         },
       },
     );
-  }, []);
+  }, [i]);
 
   const enter = () => {
     setHov(true);
-    gsap.to(overlayR.current, {
-      opacity: 1,
-      duration: 0.3,
-      ease: "power2.out",
-    });
     gsap.to(imgR.current, { scale: 1.06, duration: 0.45, ease: "power2.out" });
     gsap.to(ref.current, { y: -4, duration: 0.25 });
   };
   const leave = () => {
     setHov(false);
-    gsap.to(overlayR.current, { opacity: 0, duration: 0.25 });
     gsap.to(imgR.current, { scale: 1, duration: 0.35 });
     gsap.to(ref.current, { y: 0, duration: 0.25 });
   };
@@ -157,14 +217,14 @@ function Card({ p, i }) {
   return (
     <div
       ref={ref}
-      className="rounded-2xl border border-[#001f5c]/8 bg-white overflow-hidden cursor-pointer transition-all duration-200 hover:border-[#001f5c]/20 hover:shadow-xl"
+      className="project-card rounded-2xl border border-[#001f5c]/10 bg-white overflow-hidden transition-all duration-200 hover:border-[#001f5c]/25 hover:shadow-xl"
       style={{ opacity: 0 }}
       onMouseEnter={enter}
       onMouseLeave={leave}
     >
       {/* Image area */}
       <div
-        className="relative w-full overflow-hidden bg-[#001f5c]/4"
+        className="project-cover relative w-full overflow-hidden bg-[#001f5c]/4"
         style={{ aspectRatio: "16/10" }}
       >
         {hasImg ? (
@@ -180,68 +240,88 @@ function Card({ p, i }) {
             ref={imgR}
             className="w-full h-full flex items-center justify-center"
           >
-            <span className="text-3xl font-black text-[#001f5c]/10 tracking-tighter select-none">
-              {p.title}
-            </span>
+            <div className="project-placeholder flex flex-col items-center gap-3 text-[#001f5c]/55">
+              <span className="grid h-16 w-16 place-items-center rounded-2xl bg-white/75 shadow-sm">
+                <FolderKanban size={30} strokeWidth={1.5} />
+              </span>
+              <span className="text-sm font-semibold tracking-wide">
+                {p.title}
+              </span>
+            </div>
           </div>
         )}
 
         {/* Overlay */}
-        <div
-          ref={overlayR}
-          className="absolute inset-0 flex flex-col justify-end p-4 gap-2"
-          style={{ opacity: 0, background: "rgba(6,10,30,0.86)" }}
-        >
-          <p className="text-white text-[12.5px] leading-relaxed">{p.desc}</p>
-          <div className="flex flex-wrap gap-1.5">
-            {p.tags.map((t) => (
-              <span
-                key={t}
-                className="text-[10px] px-2.5 py-0.5 rounded-full border border-white/20 text-white"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
+        {p.featured && (
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-[#0a0f2c]">
+            <Sparkles size={12} /> Featured
+          </span>
+        )}
       </div>
 
       {/* Footer */}
-      <div className="px-4 py-3 flex items-center justify-between gap-2">
-        <h3 className="text-[0.95rem] font-bold text-[#0a0f2c] tracking-tight">
-          {p.title}
-        </h3>
-        <div className="flex gap-1.5 flex-shrink-0">
-          {p.github && (
-            <a
-              href={p.github}
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-              style={{
-                background: hov ? "#001f5c" : "rgba(0,31,92,0.06)",
-                color: hov ? "#fff" : "#001f5c",
-              }}
-              onClick={(e) => e.stopPropagation()}
+      <div className="project-details p-5">
+        <div className="mb-3 flex items-start justify-between gap-3">
+          <h3 className="text-base font-bold text-[#0a0f2c] tracking-tight">
+            {p.title}
+          </h3>
+          <span className="shrink-0 rounded-full bg-[#001f5c]/5 px-2.5 py-1 text-[10px] text-[#001f5c]">
+            {p.category}
+          </span>
+        </div>
+        <p className="mb-4 min-h-12 text-sm leading-6 text-[#475467]">
+          {p.desc}
+        </p>
+        <div
+          className="project-tags mb-4 flex flex-wrap gap-2"
+          aria-label="Technologies used"
+        >
+          {p.tags.map((tag) => (
+            <span
+              key={tag}
+              className="project-tag inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[11px] font-medium"
             >
-              <Github size={13} />
-            </a>
-          )}
-          {p.live && p.live !== "#" && (
-            <a
-              href={p.live}
-              target="_blank"
-              rel="noreferrer"
-              className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
-              style={{
-                background: hov ? "#001f5c" : "rgba(0,31,92,0.06)",
-                color: hov ? "#fff" : "#001f5c",
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <ExternalLink size={13} />
-            </a>
-          )}
+              <Tag size={11} />
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center justify-between border-t border-[#001f5c]/10 pt-3">
+          <span className="inline-flex items-center gap-1 text-xs text-[#667085]">
+            <FolderKanban size={14} /> Project
+          </span>
+          <div className="flex gap-1.5">
+            {p.github && (
+              <a
+                href={p.github}
+                target="_blank"
+                rel="noreferrer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                style={{
+                  background: hov ? "#001f5c" : "rgba(0,31,92,0.06)",
+                  color: hov ? "#fff" : "#001f5c",
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Github size={13} />
+              </a>
+            )}
+            {p.live && p.live !== "#" && (
+              <a
+                href={p.live}
+                target="_blank"
+                rel="noreferrer"
+                className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                style={{
+                  background: hov ? "#001f5c" : "rgba(0,31,92,0.06)",
+                  color: hov ? "#fff" : "#001f5c",
+                }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <ExternalLink size={13} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -255,7 +335,13 @@ export default function Projects() {
   const btnRef = useRef(null);
   const [showAll, setShowAll] = useState(false);
 
-  const visible = showAll ? PROJECTS : PROJECTS.slice(0, INITIAL);
+  const [filter, setFilter] = useState("All");
+  const filtered =
+    filter === "All"
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.category === filter);
+  const visible =
+    showAll || filter !== "All" ? filtered : filtered.slice(0, INITIAL);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -347,6 +433,32 @@ export default function Projects() {
       </div>
 
       {/* Grid */}
+      <div
+        className="mb-6 flex flex-wrap gap-2"
+        role="group"
+        aria-label="Filter projects"
+      >
+        {[
+          "All",
+          "Frontend",
+          "Full-Stack",
+          "AI & Machine Learning",
+          // "Data Science",
+        ].map((category) => (
+          <button
+            key={category}
+            type="button"
+            aria-pressed={filter === category}
+            onClick={() => {
+              setFilter(category);
+              setShowAll(true);
+            }}
+            className={`rounded-full border px-4 py-2 text-sm transition ${filter === category ? "bg-[#0a0f2c] text-white" : "bg-white text-[#0a0f2c]"}`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
       <div className="grid grid-cols-3 gap-5 max-md:grid-cols-1 max-lg:grid-cols-2">
         {visible.map((p, i) => (
           <Card key={p.id} p={p} i={i} />

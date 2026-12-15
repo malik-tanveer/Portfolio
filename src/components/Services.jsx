@@ -7,7 +7,7 @@ import {
   Server,
   Database,
   Layers,
-  Paintbrush,
+  BrainCircuit,
   ArrowRight,
 } from "lucide-react";
 
@@ -18,67 +18,43 @@ const SERVICES = [
     icon: Monitor,
     title: "Frontend Development",
     sub: "React · Next.js · Vue.js",
-    desc: "Fast, responsive, and interactive user interfaces with modern design, smooth animations, and cross-device compatibility.",
-    tags: [
-      "React",
-      "Next.js",
-      "Vue.js",
-      "Tailwind CSS",
-      "GSAP",
-      "Three.js",
-      "TypeScript",
-      "Vite",
-    ],
+    desc: "Building responsive and interactive user interfaces with modern frontend tools.",
+    tags: ["React", "Next.js", "Vue.js", "TypeScript", "Tailwind CSS"],
   },
   {
     icon: Server,
-    title: "Backend & APIs",
+    title: "Full-Stack Web Development",
     sub: "Node.js · Express · FastAPI",
-    desc: "Backend development and REST API integration with authentication, secure routes, and reliable communication between frontend and backend.",
-    tags: ["Node.js", "Express.js", "REST APIs", "JWT", "FastAPI", "Socket.io"],
+    desc: "Connecting interfaces with backend services, APIs, databases, and authentication.",
+    tags: ["MERN Stack", "React", "Node.js", "Express.js", "MongoDB"],
   },
   {
     icon: Database,
-    title: "Database Integration",
+    title: "Backend & API Development",
     sub: "MongoDB · MySQL · Firebase",
-    desc: "Database integration, data modeling, CRUD operations, authentication, and efficient data management for modern applications.",
-    tags: ["MongoDB", "Firebase", "Supabase", "MySQL", "CRUD Operations"],
+    desc: "Creating backend functionality, REST APIs, authentication, and database integrations.",
+    tags: ["Node.js", "Express.js", "FastAPI", "REST APIs", "MongoDB"],
   },
   {
     icon: Layers,
-    title: "Full Stack Development",
+    title: "Database & Firebase Integration",
     sub: "MERN · End-to-End Applications",
-    desc: "Building full-stack web applications from frontend to backend, database integration, authentication, and deployment.",
-    tags: [
-      "MERN Stack",
-      "Full Stack",
-      "SaaS Applications",
-      "E-commerce",
-      "Dashboards",
-    ],
+    desc: "Working with database structures, CRUD operations, and application data management.",
+    tags: ["MongoDB", "Firebase", "Firestore", "MySQL", "Supabase"],
   },
   {
-    icon: Paintbrush,
-    title: "UI/UX & Design",
+    icon: BrainCircuit,
+    title: "Machine Learning & Data Science",
     sub: "Responsive UI · Animations",
-    desc: "Transforming ideas and designs into clean, accessible, and responsive interfaces with smooth animations and user-friendly experiences.",
-    tags: ["Figma", "Responsive Design", "Tailwind CSS", "GSAP Animations"],
+    desc: "Exploring data analysis, preprocessing, and machine learning through practical projects.",
+    tags: ["Python", "NumPy", "Pandas", "Matplotlib", "Scikit-learn"],
   },
   {
     icon: Brain,
-    title: "Machine Learning & AI",
+    title: "AI & ML Application Development",
     sub: "Python · Scikit-learn · TensorFlow",
-    desc: "Developing machine learning models for prediction and classification, exploring deep learning, and building interactive applications to demonstrate model results.",
-    tags: [
-      "Python",
-      "NumPy",
-      "Pandas",
-      "Scikit-learn",
-      "TensorFlow",
-      "Keras",
-      "Streamlit",
-      "Gradio",
-    ],
+    desc: "Building interactive applications that connect trained models and AI-powered features.",
+    tags: ["TensorFlow", "Keras", "Streamlit", "FastAPI", "Gradio"],
   },
 ];
 
@@ -103,21 +79,21 @@ function Card({ s, i }) {
         },
       },
     );
-  }, []);
+  }, [i]);
 
   return (
     <div
       ref={ref}
-      className="group relative flex flex-col gap-5 p-7 rounded-2xl bg-white border border-[#001f5c]/8 hover:border-[#001f5c]/18 hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-default"
+      className="service-card group relative flex flex-col gap-5 p-7 rounded-2xl border transition-all duration-300 overflow-hidden cursor-default"
       style={{ opacity: 0 }}
     >
       {/* top row */}
       <div className="flex items-start justify-between gap-3">
-        <div className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[#001f5c]/6 group-hover:bg-[#001f5c] transition-all duration-300 flex-shrink-0">
+        <div className="service-icon w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-300 flex-shrink-0">
           <Icon
             size={21}
             strokeWidth={1.7}
-            className="text-[#001f5c] group-hover:text-white transition-colors duration-300"
+            className="transition-colors duration-300"
           />
         </div>
       </div>
@@ -127,22 +103,22 @@ function Card({ s, i }) {
         <h3 className="text-[1.02rem] font-bold text-[#0a0f2c] leading-snug tracking-tight mb-1">
           {s.title}
         </h3>
-        <p className="text-[11px] text-[#001f5c]/45 font-mono tracking-wide">
+        <p className="service-sub text-[11px] font-mono tracking-wide">
           {s.sub}
         </p>
       </div>
 
       {/* desc */}
-      <p className="text-[12.5px] text-[#0a0f2c]/48 leading-relaxed flex-1">
+      <p className="service-desc text-[13px] leading-relaxed flex-1">
         {s.desc}
       </p>
 
       {/* tags */}
-      <div className="flex flex-wrap gap-1.5 pt-4 border-t border-[#001f5c]/6">
+      <div className="service-tags flex flex-wrap gap-2 pt-4 border-t">
         {s.tags.map((t) => (
           <span
             key={t}
-            className="text-[10px] px-2.5 py-1 rounded-full bg-[#001f5c]/4 text-[#001f5c]/50 border border-[#001f5c]/7 font-mono"
+            className="service-tag text-[11px] px-2.5 py-1 rounded-full border font-mono"
           >
             {t}
           </span>
@@ -222,7 +198,7 @@ export default function Services() {
             className="text-[#0a0f2c]/42 text-[13px] mt-2.5 max-w-full sm:max-w-sm"
             style={{ opacity: 0 }}
           >
-            From idea to deployed product I handle the full stack.
+            I enjoy turning ideas into practical web and AI learning projects.
           </p>
         </div>
 
@@ -236,13 +212,8 @@ export default function Services() {
       </div>
 
       {/* Cards */}
-      <div className="flex flex-col gap-5">
-        {/* Top Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-          {SERVICES.map((s, i) => (
-            <Card key={s.num} s={s} i={i} />
-          ))}
-        </div>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        {SERVICES.map((s, i) => <Card key={s.title} s={s} i={i} />)}
       </div>
 
       {/* Bottom strip */}
@@ -256,7 +227,7 @@ export default function Services() {
             Got a project in mind?
           </p>
           <p className="text-[#0a0f2c]/45 text-[12.5px] md:text-[13px]">
-            Available for freelance. Let's build something great.
+            Let's discuss your idea and see how I can contribute.
           </p>
         </div>
 

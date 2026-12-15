@@ -283,7 +283,7 @@ export default function Gateway() {
                 Explore my full-stack projects, AI & machine learning applications, technical skillss, and professional experience.
               </p>
 
-              {/* Bottom CTA */}
+              {/* Bottom CTA */}.+
               <div className="mt-4 pt-3 flex items-center justify-between border-t border-slate-200">
                 <span className="text-sm font-semibold text-[#001f5c]">
                   View Portfolio

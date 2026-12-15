@@ -230,8 +230,17 @@ function Loader({ onDone }) {
 
 function PortfolioPage() {
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState(() => {
+    try { return localStorage.getItem("portfolio-theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+    catch { return "light"; }
+  });
   const mainRef = useRef(null);
   const navRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("portfolio-theme", theme); } catch { /* Theme still works for this visit. */ }
+  }, [theme]);
 
   const handleLoaderDone = useCallback(() => {
     setLoading(false);
@@ -272,10 +281,10 @@ function PortfolioPage() {
 
       {!loading && (
         <>
-          <PortfolioBg bgMode="light" />
-          <Snowfall color="#6f87ba" snowflakeCount={65} radius={[0.4, 2]} speed={[0.4, 1.1]} wind={[-0.25, 0.6]} style={{ position: "fixed", inset: 0, zIndex: 5, pointerEvents: "none" }} />
+          <PortfolioBg bgMode={theme === "dark" ? "dark" : "light"} />
+          {!window.matchMedia("(prefers-reduced-motion: reduce)").matches && <Snowfall key={theme} color={theme === "dark" ? "#f5f7ff" : "#737b88"} snowflakeCount={window.innerWidth < 700 ? 18 : 42} radius={[0.35, 1.5]} speed={[0.25, 0.75]} wind={[-0.15, 0.35]} style={{ position: "fixed", inset: 0, zIndex: 6, pointerEvents: "none" }} />}
           <div className="relative" style={{ zIndex: 50, }}>
-            <Navbar />
+            <Navbar theme={theme} onToggleTheme={() => setTheme((value) => value === "dark" ? "light" : "dark")} />
           </div>
 
           <main ref={mainRef} className="relative pt-24 space-y-32 pb-24" style={{ zIndex: 10 }}>
