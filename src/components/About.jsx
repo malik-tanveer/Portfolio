@@ -6,43 +6,27 @@ import { Download, ArrowRight } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger);
 
 const STATS = [
-  { num: "11+", label: "Projects" },
+  { num: "12+", label: "Projects" },
   { num: "3+", label: "Internships" },
-  { num: "1+", label: "Years Exp" },
+  { num: "2+", label: "Years Exp" },
 ];
 
 const TAGS = [
   // Full Stack Development
   "React",
-  "Next.js",
   "TypeScript",
-  "Tailwind CSS",
   "Node.js",
-  "Express.js",
-  "MongoDB",
-  "REST APIs",
   "Firebase",
-
-  // UI & 3D
-  "GSAP",
-  "Three.js",
 
   // AI, ML & Data Science
   "Python",
-  "NumPy",
-  "Pandas",
-  "Matplotlib",
-  "Scikit-learn",
-  "TensorFlow",
-  "Keras",
   "Deep Learning",
   "Machine Learning",
 
   // ML Deployment & Tools
-  "Streamlit",
   "FastAPI",
   "Kaggle",
-  "Hugging Face",
+  // "Hugging Face",
 ];
 
 export default function About() {
@@ -245,13 +229,15 @@ export default function About() {
             >
               I’m Tanveer, a Full-Stack Developer and AI & ML enthusiast
               passionate about building modern web applications and intelligent
-              solutions. I work with the MERN stack, React, Next.js, Node.js,
-              Express.js, and MongoDB to develop responsive, user-friendly
-              digital experiences. Alongside web development, I’m learning
-              Machine Learning and Deep Learning using Python, NumPy, Pandas,
+              solutions. I specialize in developing responsive, user-friendly
+              digital experiences using the MERN stack, React, Next.js,
+              TypeScript, Node.js, Express.js, and MongoDB. Beyond web
+              development, I’m expanding my knowledge of Machine Learning and
+              Deep Learning with Python and tools like NumPy, Pandas,
               Scikit-learn, and TensorFlow. I also build and deploy interactive
-              ML applications using Streamlit and FastAPI. My goal is to combine
-              full-stack development and AI to create practical, impactful
+              AI and ML applications using Streamlit and FastAPI. My goal is to
+              bridge the gap between full-stack development and artificial
+              intelligence by creating practical, innovative, and impactful
               solutions.
             </p>
 
@@ -303,7 +289,6 @@ export default function About() {
                 className="w-full sm:w-auto inline-flex justify-center items-center gap-2 px-6 py-3 rounded-xl text-[13px] font-semibold bg-[#0a0f2c] text-white hover:bg-[#001f5c]"
               >
                 Hire Me <ArrowRight size={13} />
-
               </a>
             </div>
           </div>

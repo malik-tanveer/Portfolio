@@ -32,8 +32,8 @@ const PROJECTS = [
     tags: ["Python", "AI", "Gemini API", "Streamlit"],
     category: "AI & Machine Learning",
     img: "./sharksofo-project.png",
-    github: "",
-    live: "",
+    github: "https://github.com/malik-tanveer/Shark-Sofotonic",
+    live: "https://shark-sofotonic.streamlit.app/",
     featured: true,
   },
   {

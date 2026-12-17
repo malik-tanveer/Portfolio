@@ -14,12 +14,7 @@ const SKILLS = [
   { name: "TypeScript", slug: "typescript", color: "#3178C6" },
   { name: "React", slug: "react", color: "#61DAFB" },
   { name: "Next.js",slug: "nextdotjs",color: "#000000" },
-  { name: "Vue.js", slug: "vuedotjs", color: "#4FC08D" },
-  { name: "Vite", slug: "vite", color: "#646CFF" },
   { name: "Tailwind CSS", slug: "tailwindcss", color: "#06B6D4" },
-  { name: "Bootstrap", slug: "bootstrap", color: "#7952B3" },
-  { name: "GSAP", slug: "greensock", color: "#88CE02" },
-  { name: "Three.js", slug: "threedotjs", color: "#049ef4" },
 
   // Backend Development
   { name: "Node.js", slug: "nodedotjs", color: "#339933" },
@@ -30,7 +25,6 @@ const SKILLS = [
   { name: "MongoDB", slug: "mongodb", color: "#47A248" },
   { name: "MySQL", slug: "mysql", color: "#4479A1" },
   { name: "Firebase", slug: "firebase", color: "#FFCA28" },
-  { name: "Supabase", slug: "supabase", color: "#3ECF8E" },
 
   // Python & Data Science
   { name: "Python", slug: "python", color: "#3776AB" },
@@ -38,13 +32,10 @@ const SKILLS = [
   { name: "Pandas", slug: "pandas", color: "#150458" },
   { name: "Matplotlib", slug: "matplotlib", color: "#11557C" },
   { name: "Scikit-learn", slug: "scikitlearn", color: "#F7931E" },
-  { name: "Jupyter", slug: "jupyter", color: "#F37626" },
 
   // Machine Learning & Deep Learning
   { name: "TensorFlow", slug: "tensorflow", color: "#FF6F00" },
-  { name: "Keras", slug: "keras", color: "#D00000" },
   { name: "Streamlit", slug: "streamlit", color: "#FF4B4B" },
-  { name: "Gradio", slug: "gradio", color: "#F97316" },
 
   // ML Platforms & Model APIs
   { name: "Google Colab", slug: "googlecolab", color: "#F9AB00" },
@@ -52,7 +43,6 @@ const SKILLS = [
   { name: "Hugging Face", slug: "huggingface", color: "#FFD21E" },
 
   // API Testing & DevOps
-  { name: "Postman", slug: "postman", color: "#FF6C37" },
   { name: "Git", slug: "git", color: "#F05032" },
   { name: "GitHub", slug: "github", color: "#181717" },
 ];

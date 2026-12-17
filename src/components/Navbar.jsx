@@ -175,7 +175,45 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
       <style>{`
         .nl::after { content:''; position:absolute; left:0; bottom:-3px; width:0; height:1.5px; background:#001f5c; transition:width .25s ease; }
         .nl:hover::after { width:100%; }
+        .navbar-theme-toggle {
+          position:fixed;
+          top:20px;
+          right:20px;
+          z-index:10002;
+          width:40px;
+          height:40px;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          border-radius:999px;
+          cursor:pointer;
+          backdrop-filter:blur(12px);
+          -webkit-backdrop-filter:blur(12px);
+          background:rgba(250,250,250,.82);
+          color:#001f5c;
+          border:1px solid rgba(15,23,42,.14);
+          box-shadow:0 8px 24px rgba(16,24,40,.14);
+        }
+        :root[data-theme="dark"] .navbar-theme-toggle {
+          background:rgba(17,24,39,.88);
+          color:#93b4ff;
+          border-color:rgba(191,219,254,.22);
+          box-shadow:0 8px 24px rgba(0,0,0,.38);
+        }
+        @media(max-width:1280px) {
+          .nav-pill { width:calc(94% - 96px) !important; }
+        }
       `}</style>
+
+      <button
+        type="button"
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        onClick={onToggleTheme}
+        className="navbar-theme-toggle"
+        title="Toggle theme"
+      >
+        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+      </button>
 
       {/* ── Navbar ── */}
       <nav
@@ -198,24 +236,16 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
             height: 68,
             borderRadius: 999,
             overflow: "hidden",
-            background: "rgba(227,227,227,0.22)",
+            background: theme === "dark" ? "rgba(18,24,35,0.88)" : "rgba(250,250,250,0.82)",
             backdropFilter: "blur(20px)",
             WebkitBackdropFilter: "blur(20px)",
-            border: "1px solid rgba(255,255,255,0.30)",
-            boxShadow:
-              "0 4px 24px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,31,92,0.10)",
+            border: theme === "dark" ? "1px solid rgba(191,219,254,0.18)" : "1px solid rgba(15,23,42,0.12)",
+            boxShadow: theme === "dark"
+              ? "0 6px 26px rgba(0,0,0,0.32)"
+              : "0 4px 24px rgba(16,24,40,0.10), 0 0 0 1px rgba(0,31,92,0.06)",
           }}
         >
           <NavCanvas />
-          <button
-            type="button"
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            onClick={onToggleTheme}
-            className="relative z-20 mr-3 rounded-full p-2 text-[var(--text-primary)] hover:bg-[var(--surface-muted)]"
-            title="Toggle theme"
-          >
-            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-          </button>
 
           {/* ── Mobile layout: logo left, burger right ── */}
           {/* Logo — always left on mobile, center on desktop */}
@@ -261,10 +291,11 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
             className="lg:hidden z-10 flex items-center justify-center w-9 h-9 rounded-lg text-[#0a0f2c]"
             style={{
               marginRight: 32,
-              background: "rgba(0,0,0,0.06)",
-              border: "none",
+              background: theme === "dark" ? "rgba(255,255,255,0.10)" : "rgba(16,24,40,0.08)",
+              border: theme === "dark" ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(16,24,40,0.10)",
               cursor: "pointer",
               flexShrink: 0,
+              color: theme === "dark" ? "#f3f5f9" : "#101828",
             }}
           >
             <Menu size={20} />
@@ -386,10 +417,9 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
           flexDirection: "column",
 
           /* 🔥 glass bg like footer */
-          background: "rgba(255,255,255,0.08)",
+          background: theme === "dark" ? "rgba(11,15,22,0.96)" : "rgba(250,250,250,0.96)",
           backdropFilter: "blur(18px) saturate(180%)",
-
-          borderLeft: "1px solid rgba(255,255,255,0.2)",
+          borderLeft: theme === "dark" ? "1px solid rgba(191,219,254,0.18)" : "1px solid rgba(16,24,40,0.12)",
 
           /* 🔥 stronger curve from left */
           borderRadius: "32px 0 0 32px",
@@ -444,10 +474,10 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
               width: 32,
               height: 32,
               borderRadius: 10,
-              background: "rgba(255,255,255,0.08)",
-              border: "none",
+              background: theme === "dark" ? "rgba(255,255,255,0.10)" : "rgba(16,24,40,0.08)",
+              border: theme === "dark" ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(16,24,40,0.12)",
               cursor: "pointer",
-              color: "#fff",
+              color: theme === "dark" ? "#f3f5f9" : "#101828",
             }}
           >
             <X size={16} />
@@ -471,17 +501,17 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
                 marginBottom: 2,
                 fontSize: 14,
                 fontWeight: 600,
-                color: "rgba(255,255,255,0.75)",
+                color: theme === "dark" ? "rgba(243,245,249,0.78)" : "rgba(16,24,40,0.78)",
                 transition: "background 0.15s, color 0.15s",
                 display: "flex",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                e.currentTarget.style.color = "#fff";
+                e.currentTarget.style.background = theme === "dark" ? "rgba(255,255,255,0.10)" : "rgba(16,24,40,0.08)";
+                e.currentTarget.style.color = theme === "dark" ? "#fff" : "#101828";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = "transparent";
-                e.currentTarget.style.color = "rgba(255,255,255,0.75)";
+                e.currentTarget.style.color = theme === "dark" ? "rgba(243,245,249,0.78)" : "rgba(16,24,40,0.78)";
               }}
             >
               {/* <span style={{ width: 12, height: 1.5, background: "rgba(255,255,255,0.3)", flexShrink: 0, borderRadius: 2 }} /> */}
@@ -501,7 +531,7 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
             style={{
               fontSize: 9.5,
               fontFamily: "monospace",
-              color: "rgba(255,255,255,0.3)",
+              color: theme === "dark" ? "rgba(243,245,249,0.55)" : "rgba(16,24,40,0.55)",
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               marginBottom: 12,
@@ -510,37 +540,40 @@ export default function Navbar({ theme = "light", onToggleTheme = () => {} }) {
             Find me on
           </p>
           <div style={{ display: "flex", gap: 8 }}>
-            {SOCIALS.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                title={social.label}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: 10,
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "rgba(255,255,255,0.55)",
-                  textDecoration: "none",
-                  transition: "background 0.2s, color 0.2s",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "#fff";
-                  e.currentTarget.style.color = "#0a0f2c";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "transparent";
-                  e.currentTarget.style.color = "rgba(255,255,255,0.55)";
-                }}
-              >
-                {/* {social.icon({ size: 15, strokeWidth: 1.8 })} */}
-              </a>
-            ))}
+            {SOCIALS.map((social) => {
+              const Icon = social.icon;
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  title={social.label}
+                  style={{
+                    width: 36,
+                    height: 36,
+                    borderRadius: 10,
+                    border: theme === "dark" ? "1px solid rgba(255,255,255,0.18)" : "1px solid rgba(16,24,40,0.16)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: theme === "dark" ? "rgba(243,245,249,0.78)" : "rgba(16,24,40,0.78)",
+                    textDecoration: "none",
+                    transition: "background 0.2s, color 0.2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = theme === "dark" ? "#fff" : "#101828";
+                    e.currentTarget.style.color = theme === "dark" ? "#101828" : "#fff";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = "transparent";
+                    e.currentTarget.style.color = theme === "dark" ? "rgba(243,245,249,0.78)" : "rgba(16,24,40,0.78)";
+                  }}
+                >
+                  <Icon size={15} strokeWidth={1.8} />
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
